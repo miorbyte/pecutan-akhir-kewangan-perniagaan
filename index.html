@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pecutan Akhir | Kewangan Perniagaan — KV Kulim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Source+Serif+4:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-950:#08152b;
+  --navy-900:#0b1f3a;
+  --navy-800:#12294d;
+  --navy-700:#1a3660;
+  --ledger-line:#24406f;
+  --paper:#f4f0e6;
+  --paper-dim:#e8e2d2;
+  --gold:#c9a227;
+  --gold-bright:#e8c34d;
+  --cyan:#4fd1c5;
+  --ink:#e9e4d6;
+  --ink-dim:#a9b6cf;
+  --good:#3fae6a;
+  --good-bg:#173d2a;
+  --bad:#d3554a;
+  --bad-bg:#3d1a1a;
+  --serif:'Source Serif 4', serif;
+  --mono:'JetBrains Mono', monospace;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--navy-950);
+  background-image:
+    linear-gradient(var(--ledger-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ledger-line) 1px, transparent 1px);
+  background-size: 38px 38px;
+  background-position: -1px -1px;
+  color:var(--ink);
+  font-family:var(--mono);
+  min-height:100vh;
+  padding:0 0 60px 0;
+}
+a{color:var(--cyan);}
+
+/* ===== HEADER ===== */
+header{
+  padding:28px 20px 18px;
+  border-bottom:2px solid var(--gold);
+  background:linear-gradient(180deg, var(--navy-900) 0%, rgba(11,31,58,0.4) 100%);
+  position:relative;
+}
+.eyebrow{
+  font-size:11px;
+  letter-spacing:0.28em;
+  text-transform:uppercase;
+  color:var(--gold);
+  font-weight:700;
+  margin-bottom:8px;
+}
+h1{
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:clamp(28px,5vw,46px);
+  margin:0 0 6px 0;
+  color:var(--ink);
+  letter-spacing:-0.01em;
+  line-height:1.05;
+}
+h1 span{color:var(--gold-bright);}
+.subhead{
+  color:var(--ink-dim);
+  font-size:13.5px;
+  max-width:720px;
+  line-height:1.5;
+}
+.ledger-tag{
+  display:inline-block;
+  font-size:11px;
+  border:1px solid var(--ledger-line);
+  color:var(--cyan);
+  padding:3px 9px;
+  border-radius:2px;
+  margin-top:12px;
+  letter-spacing:0.05em;
+}
+
+/* ===== TABS ===== */
+.tabbar{
+  display:flex;
+  gap:0;
+  border-bottom:2px solid var(--navy-700);
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:var(--navy-950);
+  padding:0 20px;
+}
+.tabbtn{
+  font-family:var(--mono);
+  font-weight:700;
+  font-size:14px;
+  letter-spacing:0.03em;
+  background:none;
+  border:none;
+  color:var(--ink-dim);
+  padding:16px 22px 14px;
+  cursor:pointer;
+  border-bottom:3px solid transparent;
+  transition:all .15s ease;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.tabbtn .num{
+  font-size:10px;
+  background:var(--navy-800);
+  color:var(--ink-dim);
+  padding:2px 6px;
+  border-radius:10px;
+}
+.tabbtn.active{
+  color:var(--gold-bright);
+  border-bottom-color:var(--gold);
+}
+.tabbtn.active .num{background:var(--gold);color:var(--navy-950);}
+.tabbtn:hover{color:var(--ink);}
+
+.wrap{max-width:960px;margin:0 auto;padding:0 20px;}
+.tabpanel{display:none;padding-top:22px;}
+.tabpanel.active{display:block;}
+
+/* ===== SCORE STRIP ===== */
+.scorestrip{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  align-items:center;
+  background:var(--navy-900);
+  border:1px solid var(--navy-700);
+  border-left:4px solid var(--gold);
+  padding:12px 16px;
+  margin-bottom:20px;
+  border-radius:3px;
+  font-size:12.5px;
+}
+.scorestrip .metric{color:var(--ink-dim);}
+.scorestrip .metric b{color:var(--gold-bright);font-size:15px;}
+.scorestrip button{
+  margin-left:auto;
+  background:var(--navy-800);
+  border:1px solid var(--ledger-line);
+  color:var(--ink-dim);
+  font-family:var(--mono);
+  font-size:11.5px;
+  padding:7px 12px;
+  border-radius:3px;
+  cursor:pointer;
+}
+.scorestrip button:hover{color:var(--ink);border-color:var(--gold);}
+
+/* ===== MCQ CARD ===== */
+.qcard{
+  background:var(--navy-900);
+  border:1px solid var(--navy-700);
+  border-radius:5px;
+  padding:18px 18px 16px;
+  margin-bottom:14px;
+  position:relative;
+}
+.qmeta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+}
+.qnum{
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:15px;
+  color:var(--gold-bright);
+}
+.qtopic{
+  font-size:10px;
+  color:var(--cyan);
+  border:1px solid var(--navy-700);
+  padding:2px 8px;
+  border-radius:10px;
+  letter-spacing:0.03em;
+}
+.qtext{
+  font-family:var(--serif);
+  font-size:16px;
+  line-height:1.5;
+  color:var(--ink);
+  margin-bottom:14px;
+  white-space:pre-line;
+}
+.options{display:flex;flex-direction:column;gap:8px;}
+.opt{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  background:var(--navy-800);
+  border:1px solid var(--navy-700);
+  border-radius:4px;
+  padding:10px 12px;
+  cursor:pointer;
+  font-size:13.5px;
+  line-height:1.45;
+  transition:background .12s, border-color .12s;
+}
+.opt:hover{border-color:var(--gold);}
+.opt .lab{
+  font-weight:700;
+  color:var(--gold);
+  min-width:16px;
+}
+.opt.correct{
+  background:var(--good-bg);
+  border-color:var(--good);
+}
+.opt.correct .lab{color:var(--good);}
+.opt.wrong{
+  background:var(--bad-bg);
+  border-color:var(--bad);
+}
+.opt.wrong .lab{color:var(--bad);}
+.opt.disabled{cursor:default;}
+.opt.dim{opacity:0.45;}
+.fbmark{
+  float:right;
+  font-size:11px;
+  font-weight:700;
+}
+
+/* ===== SUBJECTIVE ===== */
+.essaycard{
+  background:var(--navy-900);
+  border:1px solid var(--navy-700);
+  border-radius:5px;
+  padding:20px 20px 18px;
+  margin-bottom:20px;
+}
+.essayhead{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  border-bottom:1px dashed var(--ledger-line);
+  padding-bottom:10px;
+  margin-bottom:14px;
+}
+.essaytitle{
+  font-family:var(--serif);
+  font-weight:800;
+  font-size:19px;
+  color:var(--gold-bright);
+}
+.essaytotal{font-size:11px;color:var(--ink-dim);}
+.subq{margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--navy-800);}
+.subq:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.subqhead{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:8px;
+}
+.subqlabel{
+  font-weight:700;
+  color:var(--cyan);
+  font-size:12.5px;
+}
+.subqmarks{font-size:11px;color:var(--gold);white-space:nowrap;}
+.subqtext{
+  font-family:var(--serif);
+  font-size:15px;
+  line-height:1.55;
+  color:var(--ink);
+  margin-bottom:10px;
+  white-space:pre-line;
+}
+textarea{
+  width:100%;
+  min-height:110px;
+  background:var(--paper);
+  color:#1a1a1a;
+  border:1px solid var(--navy-700);
+  border-radius:4px;
+  font-family:var(--mono);
+  font-size:13px;
+  padding:12px;
+  resize:vertical;
+  line-height:1.5;
+  background-image: repeating-linear-gradient(var(--paper) 0px, var(--paper) 23px, #d8d0b8 24px);
+}
+textarea:focus{outline:2px solid var(--gold);}
+.charcount{
+  font-size:10.5px;
+  color:var(--ink-dim);
+  margin-top:5px;
+  text-align:right;
+}
+.charcount.ready{color:var(--good);}
+.suggestbtn{
+  margin-top:8px;
+  background:var(--gold);
+  color:var(--navy-950);
+  border:none;
+  font-family:var(--mono);
+  font-weight:700;
+  font-size:12px;
+  letter-spacing:0.03em;
+  padding:9px 16px;
+  border-radius:4px;
+  cursor:pointer;
+  transition:opacity .15s;
+}
+.suggestbtn:disabled{
+  background:var(--navy-800);
+  color:var(--ink-dim);
+  cursor:not-allowed;
+}
+.suggestbtn:not(:disabled):hover{background:var(--gold-bright);}
+.modelbox{
+  display:none;
+  margin-top:12px;
+  background:var(--navy-800);
+  border-left:3px solid var(--cyan);
+  border-radius:0 4px 4px 0;
+  padding:12px 14px;
+}
+.modelbox.show{display:block;}
+.modelboxhead{
+  font-size:11px;
+  color:var(--cyan);
+  font-weight:700;
+  letter-spacing:0.05em;
+  margin-bottom:6px;
+  display:flex;
+  justify-content:space-between;
+}
+.modelboxbody{
+  font-family:var(--serif);
+  font-size:13.5px;
+  line-height:1.6;
+  color:var(--ink);
+  white-space:pre-line;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  text-align:center;
+  color:var(--ink-dim);
+  font-size:11px;
+  padding:30px 20px 10px;
+  border-top:1px solid var(--navy-800);
+  margin-top:30px;
+}
+
+@media(max-width:600px){
+  .tabbtn{padding:14px 14px 12px;font-size:12.5px;}
+  h1{font-size:26px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Kolej Vokasional Kulim &nbsp;·&nbsp; Diploma Pengurusan Perniagaan</div>
+  <h1>Pecutan Akhir <span>Kewangan Perniagaan</span></h1>
+  <div class="subhead">Platform latihan interaktif merangkumi Pengurusan Tunai, Akaun Belum Terima, Pengurusan Inventori, Pembiayaan, Belanjawan Modal dan Leveraj — disusun berdasarkan analisis corak soalan peperiksaan akhir DBF3123/UBF3113 sesi-sesi lepas.</div>
+  <div class="ledger-tag">100 Soalan Objektif · 10 Soalan Subjektif (30 sub-bahagian)</div>
+</header>
+
+<div class="tabbar">
+  <button class="tabbtn active" data-tab="tab1">Bahagian A · Objektif <span class="num">100</span></button>
+  <button class="tabbtn" data-tab="tab2">Bahagian B · Subjektif <span class="num">10</span></button>
+</div>
+
+<div class="wrap">
+
+  <!-- TAB 1: OBJEKTIF -->
+  <div class="tabpanel active" id="tab1">
+    <div class="scorestrip">
+      <div class="metric">Dijawab: <b id="mcqAnswered">0</b>/100</div>
+      <div class="metric">Betul: <b id="mcqCorrect">0</b></div>
+      <div class="metric">Peratus: <b id="mcqPct">0%</b></div>
+      <button onclick="resetMcq()">Set Semula</button>
+    </div>
+    <div id="mcqContainer"></div>
+  </div>
+
+  <!-- TAB 2: SUBJEKTIF -->
+  <div class="tabpanel" id="tab2">
+    <div class="scorestrip">
+      <div class="metric">Taip sekurang-kurangnya <b>40 aksara</b> pada setiap sub-soalan untuk membuka cadangan jawapan &amp; markah.</div>
+    </div>
+    <div id="essayContainer"></div>
+  </div>
+
+</div>
+
+<footer>miorbyte &nbsp;·&nbsp; Pecutan Akhir Kewangan Perniagaan &nbsp;·&nbsp; Dibina untuk kegunaan pengajaran &amp; pembelajaran KV Kulim</footer>
+
+<script>
+/* =========================================================
+   DATA BANK — SOALAN OBJEKTIF (100)
+   Setiap objek: {q, o:[A,B,C,D], a: index jawapan betul, t: topik}
+   ========================================================= */
+const MCQ = [
+// ---------- TOPIK: PENGURUSAN TUNAI (1-15) ----------
+{t:"Pengurusan Tunai", q:"Objektif utama pengurusan tunai dalam sesebuah syarikat ialah untuk __.", o:["memaksimumkan pelaburan dalam saham","mengekalkan tahap kecairan yang optimum","meningkatkan jumlah pinjaman bank","mengurangkan bilangan pekerja kewangan"], a:1},
+{t:"Pengurusan Tunai", q:"Apungan mel (mail float) merujuk kepada __.", o:["masa dari pelanggan menghantar cek sehingga sampai ke tangan penerima","masa memproses cek sehingga didepositkan ke bank","dana pelanggan yang masih berada dalam akaun bank syarikat sehingga cek dijelaskan","masa cek didepositkan sehingga dana tersedia digunakan"], a:0},
+{t:"Pengurusan Tunai", q:"Apungan pemprosesan (processing float) merujuk kepada __.", o:["masa pelanggan menghantar cek melalui pos","masa yang diambil oleh penerima memproses cek sehingga didepositkan ke bank","tempoh cek melalui sistem penjelasan bank","dana milik syarikat yang belum dikreditkan sepenuhnya"], a:1},
+{t:"Pengurusan Tunai", q:"Apungan transit (transit float) ialah __.", o:["masa antara cek didepositkan sehingga dana benar-benar boleh digunakan","masa pelanggan menulis cek","masa cek berada dalam peti surat","tempoh sebelum cek dihantar ke ibu pejabat"], a:0},
+{t:"Pengurusan Tunai", q:"Sistem Bayaran PAC (Pemindahan Automatik Cek/Kredit) memberi kelebihan berikut KECUALI __.", o:["menghapuskan sebahagian fungsi perkeranian","meningkatkan ketepatan ramalan aliran tunai","meningkatkan tunai yang boleh digunakan syarikat","meningkatkan risiko cek tendang"], a:3},
+{t:"Pengurusan Tunai", q:"Sistem Akaun Baki Sifar (Zero Balance Account) direka untuk __.", o:["menghapuskan sepenuhnya keperluan akaun bank","memastikan setiap cawangan menyimpan baki tunai maksimum","memusatkan kawalan tunai supaya baki setiap akaun cawangan sentiasa sifar melalui pemindahan automatik daripada akaun induk","mengelakkan syarikat daripada membayar sebarang cek"], a:2},
+{t:"Pengurusan Tunai", q:"Antara kelebihan sistem peti berkunci (lockbox system) ialah __.", o:["mempercepatkan kutipan tunai kerana bank memproses terus cek pelanggan","meningkatkan bilangan pekerja kaunter","melambatkan pemprosesan hutang lapuk","mengurangkan pulangan pelaburan sekuriti"], a:0},
+{t:"Pengurusan Tunai", q:"Sekuriti boleh pasar (marketable securities) ditakrifkan sebagai __.", o:["wang tunai fizikal yang disimpan di bank","pelaburan jangka pendek berfaedah pasaran wang yang boleh ditukar kepada tunai dengan cepat","hutang jangka panjang syarikat","aset tetap yang boleh dijual semula"], a:1},
+{t:"Pengurusan Tunai", q:"Bil Perbendaharaan (Treasury Bills) ialah __.", o:["instrumen pinjaman jangka pendek yang dikeluarkan oleh kerajaan","deposit tetap bank perdagangan","sekuriti hutang jangka panjang syarikat swasta","saham keutamaan kerajaan"], a:0},
+{t:"Pengurusan Tunai", q:"Sijil Deposit Bolehniaga (Negotiable Certificate of Deposit) mempunyai ciri __.", o:["tidak boleh dipindah milik","deposit tetap yang boleh diniagakan di pasaran sekunder","hanya dikeluarkan oleh kerajaan","tiada kadar faedah"], a:1},
+{t:"Pengurusan Tunai", q:"Perjanjian Beli Balik (Repo) melibatkan __.", o:["penjualan sekuriti dengan jaminan beli balik pada harga & tarikh yang ditetapkan","pinjaman jangka panjang tanpa cagaran","pembelian saham biasa secara kredit","pertukaran mata wang asing"], a:0},
+{t:"Pengurusan Tunai", q:"Susun prosedur kutipan tunai sistem biasa mengikut urutan yang betul.\ni. Pelanggan memasukkan cek ke peti surat\nii. Cek dihantar ke ibu pejabat\niii. Cek diproses dan dimasukkan ke bank\niv. Dana dimasukkan ke akaun bank syarikat", o:["i, ii, iii, iv","ii, i, iii, iv","iv, iii, ii, i","i, iii, ii, iv"], a:0},
+{t:"Pengurusan Tunai", q:"Syarikat Anggun menganggarkan jualan tahunan RM73,000,000 (365 hari setahun). Berapakah kutipan harian jualan?", o:["RM100,000","RM150,000","RM200,000","RM250,000"], a:2},
+{t:"Pengurusan Tunai", q:"Menggunakan kutipan harian RM200,000, prosedur baharu mengurangkan apungan sebanyak 2 hari, dan kadar pulangan tahunan ialah 8%. Berapakah penjimatan bersih tahunan?", o:["RM16,000","RM24,000","RM32,000","RM40,000"], a:2},
+{t:"Pengurusan Tunai", q:"Objektif kedua pengurusan tunai (selain kecairan) ialah __.", o:["memaksimumkan kadar pulangan ke atas baki tunai lebihan","mengelakkan sebarang pelaburan sekuriti","meningkatkan kos pentadbiran","mengurangkan hasil jualan kredit"], a:0},
+
+// ---------- TOPIK: AKAUN BELUM TERIMA (16-27) ----------
+{t:"Akaun Belum Terima", q:"Akaun Belum Terima (ABT) ditakrifkan sebagai __.", o:["baki terhutang daripada pelanggan hasil jualan kredit","amaun terhutang kepada pembekal","lebihan bayaran oleh pelanggan","wang tunai di tangan"], a:0},
+{t:"Akaun Belum Terima", q:"Faktor UTAMA yang mempengaruhi tahap pelaburan dalam akaun belum terima ialah __.", o:["polisi pentadbiran am syarikat","peratus jualan kredit kepada jumlah jualan keseluruhan","bilangan cawangan syarikat","jumlah pekerja jabatan kredit"], a:1},
+{t:"Akaun Belum Terima", q:"Syarat kredit \"bersih 45\" bermaksud __.", o:["pelanggan mendapat diskaun 45%","pelanggan perlu menjelaskan bayaran penuh dalam tempoh 45 hari tanpa diskaun","pelanggan mendapat 45 hari diskaun tunai","tiada tempoh kredit diberikan"], a:1},
+{t:"Akaun Belum Terima", q:"Sebuah invois bernilai RM6,000 dengan syarat \"2/10, bersih 30\". Jika bayaran dibuat pada hari ke-8, berapakah amaun yang perlu dijelaskan?", o:["RM5,880","RM6,000","RM5,400","RM4,800"], a:0},
+{t:"Akaun Belum Terima", q:"Syarat kredit ialah \"2/10, bersih 30\". Hitung kos efektif kredit jika pelanggan membayar pada hari ke-30 (guna 360 hari setahun).", o:["10.29%","24.00%","36.73%","48.00%"], a:2},
+{t:"Akaun Belum Terima", q:"Apabila pelanggan gagal membayar selepas tamat tempoh kredit, tindakan yang BOLEH diambil oleh syarikat termasuk __.\ni. Surat peringatan\nii. Panggilan telefon dengan amaran\niii. Serahan kepada agensi kutipan luar\niv. Membatalkan semua urusniaga masa hadapan tanpa notis", o:["i, ii dan iii","i, ii dan iv","ii, iii dan iv","i, iii dan iv"], a:0},
+{t:"Akaun Belum Terima", q:"Dalam menilai kualiti pelanggan (5C), \"cagaran\" merujuk kepada __.", o:["reputasi dan sejarah pembayaran pelanggan","aset yang boleh dijadikan jaminan sekiranya gagal bayar","keupayaan menjana aliran tunai","keadaan ekonomi semasa"], a:1},
+{t:"Akaun Belum Terima", q:"Langkah PERTAMA dalam analisis marginal perubahan polisi kredit ialah __.", o:["anggarkan perubahan kos diskaun","anggarkan perubahan keuntungan akibat perubahan jualan","bandingkan peningkatan keuntungan dengan peningkatan kos","anggarkan kos tambahan pelaburan dalam ABT dan inventori"], a:1},
+{t:"Akaun Belum Terima", q:"Jika syarikat melonggarkan polisi kredit (contoh: daripada bersih 30 kepada bersih 60), kesan yang paling mungkin ialah __.", o:["jualan menurun serta-merta","risiko hutang lapuk meningkat tetapi jualan berpotensi meningkat","kos pentadbiran kredit berkurangan","tiada kesan langsung ke atas ABT"], a:1},
+{t:"Akaun Belum Terima", q:"Kos pemberian kredit kepada pelanggan termasuk __.", o:["kos peluang dana terikat dalam ABT dan risiko hutang lapuk","kos penyimpanan inventori sahaja","kos faedah pinjaman jangka panjang","kos susut nilai aset tetap"], a:0},
+{t:"Akaun Belum Terima", q:"Tempoh diskaun berbeza daripada tempoh kredit kerana __.", o:["tempoh diskaun ialah tempoh maksimum bayaran tanpa apa-apa insentif","tempoh diskaun ialah tempoh terhad yang menawarkan potongan harga bagi pembayaran awal, manakala tempoh kredit ialah had akhir bayaran penuh","kedua-duanya bermaksud sama","tempoh kredit sentiasa lebih pendek daripada tempoh diskaun"], a:1},
+{t:"Akaun Belum Terima", q:"Peratusan jualan kredit kepada jumlah jualan keseluruhan yang tinggi menunjukkan __.", o:["syarikat mempunyai lebih banyak tunai segera","syarikat lebih bergantung kepada kutipan hutang untuk aliran tunai","risiko kecairan berkurangan","kos pentadbiran kredit menjadi sifar"], a:1},
+
+// ---------- TOPIK: PENGURUSAN INVENTORI (28-42) ----------
+{t:"Pengurusan Inventori", q:"Inventori boleh dikelaskan kepada __.", o:["bahan mentah, kerja dalam proses, dan barang siap","alat tulis dan barang luak sahaja","hutang dan tunai","aset tetap dan aset semasa"], a:0},
+{t:"Pengurusan Inventori", q:"Bahan yang telah mengalami sebahagian sahaja proses pengilangan dikenali sebagai inventori __.", o:["bahan mentah","kerja dalam proses","barang siap","keselamatan"], a:1},
+{t:"Pengurusan Inventori", q:"Barangan yang telah sedia untuk dijual kepada pelanggan dikenali sebagai inventori __.", o:["bahan mentah","kerja dalam proses","barang siap","dalam transit"], a:2},
+{t:"Pengurusan Inventori", q:"Tujuan UTAMA kawalan inventori ialah __.", o:["mengelakkan lebihan atau kekurangan stok bagi meminimumkan jumlah kos inventori","meningkatkan bilangan pembekal","menaikkan harga jualan","mengurangkan bilangan pelanggan kredit"], a:0},
+{t:"Pengurusan Inventori", q:"Antara berikut, yang manakah kos penyimpanan inventori?\ni. Kos gudang\nii. Insurans gudang\niii. Gaji pekerja gudang\niv. Kos pengiklanan produk", o:["i, ii dan iii","i, ii dan iv","i, iii dan iv","ii, iii dan iv"], a:0},
+{t:"Pengurusan Inventori", q:"Kos tempahan (ordering cost) merangkumi __.", o:["kos susut nilai gudang","kos memproses dan menghantar setiap pesanan pembelian","kos insurans stok","kos kehilangan jualan akibat stok habis"], a:1},
+{t:"Pengurusan Inventori", q:"Model Kuantiti Pesanan Ekonomi (EOQ) digunakan untuk __.", o:["menentukan kuantiti pesanan optimum yang meminimumkan jumlah kos inventori","memaksimumkan bilangan pesanan tahunan","menentukan harga jualan seunit","mengira nisbah kecairan syarikat"], a:0},
+{t:"Pengurusan Inventori", q:"Syarikat Cergas mempunyai permintaan tahunan 10,000 unit, kos tempahan RM25 setiap pesanan, dan kos penyimpanan RM2 seunit setahun. Hitung EOQ.", o:["400 unit","500 unit","600 unit","1,000 unit"], a:1},
+{t:"Pengurusan Inventori", q:"Berdasarkan maklumat Syarikat Cergas (EOQ = 500 unit), hitung jumlah kos inventori pada tahap EOQ.", o:["RM500","RM750","RM1,000","RM1,250"], a:2},
+{t:"Pengurusan Inventori", q:"Syarikat Cergas beroperasi 250 hari setahun dan masa tunggu bekalan ialah 5 hari. Hitung titik tempahan semula (permintaan harian × masa tunggu).", o:["100 unit","150 unit","200 unit","250 unit"], a:2},
+{t:"Pengurusan Inventori", q:"Sistem Just-In-Time (JIT) menekankan ciri berikut KECUALI __.", o:["saiz lot pengeluaran yang kecil","kualiti produk yang tinggi","masa proses pengeluaran yang pendek","penyimpanan stok keselamatan dalam kuantiti besar"], a:3},
+{t:"Pengurusan Inventori", q:"Kaedah FIFO (First In First Out) bermaksud __.", o:["barang yang terakhir masuk adalah yang pertama keluar","barang yang pertama masuk gudang adalah yang pertama keluar","semua barang dijual serentak","barang termahal dikeluarkan dahulu"], a:1},
+{t:"Pengurusan Inventori", q:"Kaedah LIFO (Last In First Out) bermaksud __.", o:["barang yang terakhir masuk gudang adalah yang pertama keluar","barang yang pertama masuk adalah yang pertama keluar","stok disimpan mengikut tarikh luput sahaja","tiada kaedah aliran fizikal yang khusus"], a:0},
+{t:"Pengurusan Inventori", q:"Sistem Par Stock merujuk kepada __.", o:["jumlah item yang perlu sentiasa ada dalam inventori pada setiap masa","kaedah pengiraan EOQ sahaja","polisi kredit pelanggan","kaedah menilai projek pelaburan"], a:0},
+{t:"Pengurusan Inventori", q:"Risiko yang dihadapi syarikat jika paras inventori terlalu RENDAH ialah __.", o:["kos penyimpanan yang berlebihan","kelewatan pengeluaran dan risiko kehilangan pelanggan","lebihan modal kerja","peningkatan insurans gudang"], a:1},
+
+// ---------- TOPIK: PEMBIAYAAN JANGKA PENDEK (43-52) ----------
+{t:"Pembiayaan Jangka Pendek", q:"Pembiayaan jangka pendek ditakrifkan sebagai pembiayaan yang perlu dijelaskan dalam tempoh __.", o:["kurang daripada 1 tahun","1 hingga 5 tahun","5 hingga 10 tahun","lebih daripada 10 tahun"], a:0},
+{t:"Pembiayaan Jangka Pendek", q:"Pembiayaan bercagar memerlukan __.", o:["tiada apa-apa jaminan daripada peminjam","aset tertentu dijadikan cagaran kepada pemberi pinjaman","kelulusan Suruhanjaya Sekuriti sahaja","pembayaran dibuat secara tunai penuh"], a:1},
+{t:"Pembiayaan Jangka Pendek", q:"Antara berikut, yang manakah CONTOH pembiayaan tidak bercagar?", o:["gadai janji aset tetap","kredit perdagangan daripada pembekal","pajak gadai kenderaan","pinjaman bercagar saham"], a:1},
+{t:"Pembiayaan Jangka Pendek", q:"Kredit perdagangan (trade credit) merujuk kepada __.", o:["pinjaman bank berjangka panjang","kemudahan kredit yang diberikan oleh pembekal kepada pembeli barang niaga","pelaburan dalam sekuriti boleh pasar","dividen yang dibayar kepada pemegang saham"], a:1},
+{t:"Pembiayaan Jangka Pendek", q:"Baki pampasan (compensating balance) ialah __.", o:["baki minimum yang perlu dikekalkan peminjam di bank sebagai syarat pinjaman","baki lebihan yang dikembalikan kepada peminjam","faedah tambahan yang dibayar oleh bank","diskaun tunai daripada pembekal"], a:0},
+{t:"Pembiayaan Jangka Pendek", q:"Syarikat meminjam RM50,000 pada kadar faedah tahunan 12% tanpa baki pampasan, faedah dibayar akhir tahun. Berapakah kos efektif pinjaman?", o:["10%","12%","13.6%","15%"], a:1},
+{t:"Pembiayaan Jangka Pendek", q:"Syarikat meminjam RM50,000 pada kadar faedah 10% dengan syarat baki pampasan 20%. Berapakah kos efektif pinjaman? (Faedah ÷ Jumlah pinjaman boleh guna)", o:["8%","10%","12.5%","15%"], a:2},
+{t:"Pembiayaan Jangka Pendek", q:"Pinjaman terdiskaun (discounted loan) menyebabkan kos efektif pinjaman menjadi __ berbanding pinjaman biasa pada kadar nominal yang sama.", o:["lebih rendah","lebih tinggi","sama sahaja","tidak dapat ditentukan"], a:1},
+{t:"Pembiayaan Jangka Pendek", q:"Antara berikut, yang manakah KEBAIKAN pembiayaan jangka pendek?", o:["kos yang biasanya lebih rendah berbanding pembiayaan jangka panjang","tiada risiko kadar faedah berubah","tempoh bayaran balik yang panjang","tidak memerlukan sebarang kelulusan bank"], a:0},
+{t:"Pembiayaan Jangka Pendek", q:"Faktor asas yang perlu dipertimbangkan dalam memilih sumber pembiayaan jangka pendek termasuk __.", o:["kos pembiayaan dan risiko yang terlibat","warna logo syarikat pembekal","bilangan cawangan bank","jenis fon yang digunakan dalam kontrak"], a:0},
+
+// ---------- TOPIK: PEMBIAYAAN JANGKA PANJANG / SAHAM & BON (53-64) ----------
+{t:"Pembiayaan Jangka Panjang", q:"Pembiayaan jangka panjang biasanya digunakan untuk membiayai __.", o:["perbelanjaan pejabat harian","pembelian aset tetap dan projek pelaburan modal","gaji bulanan pekerja","kos pengiklanan bermusim"], a:1},
+{t:"Pembiayaan Jangka Panjang", q:"Pemegang saham biasa mempunyai hak __.", o:["mengundi dalam mesyuarat agung syarikat","menerima dividen tetap yang dijamin","dibayar dahulu semasa pembubaran syarikat","tiada risiko kerugian modal"], a:0},
+{t:"Pembiayaan Jangka Panjang", q:"Pemegang saham keutamaan biasanya __.", o:["mempunyai keutamaan menerima dividen berbanding saham biasa tetapi tiada hak mengundi","mempunyai hak mengundi penuh sepenuhnya","dibayar selepas pemegang saham biasa","tidak berhak menerima sebarang dividen"], a:0},
+{t:"Pembiayaan Jangka Panjang", q:"Perbezaan UTAMA antara saham biasa dan saham keutamaan dari segi dividen ialah __.", o:["saham keutamaan menerima kadar dividen tetap manakala saham biasa berubah mengikut prestasi syarikat","kedua-duanya menerima kadar dividen yang sama","saham biasa sentiasa menerima dividen lebih tinggi","saham keutamaan tidak menerima dividen langsung"], a:0},
+{t:"Pembiayaan Jangka Panjang", q:"Bon (bond) ditakrifkan sebagai __.", o:["nota janji hutang jangka panjang yang dikeluarkan oleh firma atau kerajaan","saham biasa yang dijual di bursa","deposit tetap jangka pendek","sijil pemilikan ekuiti syarikat"], a:0},
+{t:"Pembiayaan Jangka Panjang", q:"Sebuah bon mempunyai kadar kupon 8%, nilai par RM1,000, dan harga pasaran semasa RM800. Hitung hasil semasa (current yield) bon tersebut.", o:["8%","9%","10%","12.5%"], a:2},
+{t:"Pembiayaan Jangka Panjang", q:"Kelebihan pembiayaan melalui bon kepada syarikat ialah __.", o:["faedah bon boleh ditolak cukai (tax deductible)","tiada obligasi membayar balik prinsipal","pemegang bon mempunyai hak mengundi","bon tidak melibatkan sebarang risiko kepada syarikat"], a:0},
+{t:"Pembiayaan Jangka Panjang", q:"Kekurangan pembiayaan melalui bon ialah __.", o:["syarikat terikat dengan obligasi membayar faedah tetap tanpa mengira prestasi kewangan", "faedah bon tidak boleh ditolak cukai","bon meningkatkan kawalan pengurusan luar","bon tidak boleh diniagakan"], a:0},
+{t:"Pembiayaan Jangka Panjang", q:"Nilai par sesebuah bon merujuk kepada __.", o:["nilai muka bon yang akan dibayar balik pada tarikh matang","harga pasaran semasa bon","jumlah faedah tahunan","kadar diskaun pasaran"], a:0},
+{t:"Pembiayaan Jangka Panjang", q:"Kadar kupon bon ialah __.", o:["kadar faedah tetap yang dinyatakan pada muka bon dan dibayar kepada pemegang bon","kadar pulangan pasaran semasa","kadar cukai korporat","kadar dividen saham biasa"], a:0},
+{t:"Pembiayaan Jangka Panjang", q:"Antara berikut, penentu polisi dividen syarikat termasuk __.", o:["keperluan dana untuk pelaburan masa hadapan dan kestabilan pendapatan","warna logo syarikat","bilangan pesaing dalam industri sahaja","harga kertas cetak penyata kewangan"], a:0},
+{t:"Pembiayaan Jangka Panjang", q:"Jika syarikat memilih untuk mengekalkan lebih banyak pendapatan tertahan berbanding membayar dividen, ini biasanya disebabkan oleh __.", o:["keperluan membiayai peluang pelaburan/pengembangan masa hadapan","kekurangan pemegang saham","tiada sebarang faedah pinjaman","pengurangan cukai korporat automatik"], a:0},
+
+// ---------- TOPIK: BELANJAWAN MODAL (65-79) ----------
+{t:"Belanjawan Modal", q:"Belanjawan modal (perbelanjaan modal) ialah proses membuat keputusan untuk __.", o:["melabur dalam aset tetap / aset jangka panjang","membayar gaji pekerja","mengurus inventori harian","membayar hutang jangka pendek"], a:0},
+{t:"Belanjawan Modal", q:"Nilai Kini Bersih (NKB/NPV) ditakrifkan sebagai __.", o:["jumlah nilai kini aliran tunai masuk ditolak pelaburan permulaan","jumlah keseluruhan aliran tunai tanpa diskaun","kadar faedah pinjaman projek","jumlah kos tetap projek"], a:0},
+{t:"Belanjawan Modal", q:"Kelebihan kaedah Tempoh Bayaran Balik ialah __.", o:["mudah dan cepat difahami serta dikira","mengambil kira nilai masa wang sepenuhnya","mengukur keuntungan keseluruhan projek","sesuai untuk semua jenis projek jangka panjang"], a:0},
+{t:"Belanjawan Modal", q:"Kekurangan UTAMA kaedah Tempoh Bayaran Balik ialah __.", o:["ia mengambil kira semua aliran tunai selepas tempoh bayaran balik","ia tidak mengambil kira nilai masa wang dan aliran tunai selepas tempoh bayaran balik","ia terlalu rumit untuk dikira","ia hanya boleh digunakan oleh syarikat besar"], a:1},
+{t:"Belanjawan Modal", q:"Sebuah projek memerlukan pelaburan RM100,000 dengan aliran tunai sama rata RM25,000 setahun. Hitung tempoh bayaran balik.", o:["3 tahun","4 tahun","5 tahun","6 tahun"], a:1},
+{t:"Belanjawan Modal", q:"Projek memerlukan pelaburan RM130,000. Aliran tunai: Tahun 1 RM30,000, Tahun 2 RM40,000, Tahun 3 RM50,000, Tahun 4 RM60,000. Hitung tempoh bayaran balik (hampiran).", o:["2.5 tahun","3.0 tahun","3.2 tahun","4.0 tahun"], a:2},
+{t:"Belanjawan Modal", q:"Sebuah projek memerlukan pelaburan RM50,000. Aliran tunai RM20,000 setahun selama 3 tahun dengan faktor nilai kini 0.909, 0.826, dan 0.751. Hitung NKB.", o:["-RM280","RM280","RM10,000","-RM10,000"], a:0},
+{t:"Belanjawan Modal", q:"Berdasarkan NKB negatif (-RM280) pada soalan sebelumnya, keputusan yang wajar ialah __.", o:["terima projek kerana NKB hampir sifar","tolak projek kerana NKB adalah negatif","tangguhkan keputusan tanpa sebarang alasan","terima projek tanpa mengira NKB"], a:1},
+{t:"Belanjawan Modal", q:"Kaedah yang BUKAN digunakan untuk menilai kelayakan sesuatu projek pelaburan ialah __.", o:["Nilai Kini Bersih (NKB)","Tempoh Bayaran Balik","Kadar Pulangan Dalaman (KPD)","Nisbah Semasa"], a:3},
+{t:"Belanjawan Modal", q:"Indeks Keberuntungan (Profitability Index) dikira sebagai __.", o:["nilai kini aliran tunai masuk dibahagi dengan pelaburan permulaan","pelaburan permulaan dibahagi nilai kini aliran tunai masuk","jumlah aliran tunai tanpa diskaun","kadar faedah bahagi tempoh projek"], a:0},
+{t:"Belanjawan Modal", q:"Menggunakan nilai kini aliran tunai masuk RM49,720 dan pelaburan permulaan RM50,000, hitung Indeks Keberuntungan projek tersebut.", o:["0.99","1.01","1.20","0.90"], a:0},
+{t:"Belanjawan Modal", q:"Projek saling eksklusif (mutually exclusive) bermaksud __.", o:["hanya SATU daripada beberapa projek boleh diterima kerana keputusan menerima satu projek menghalang projek lain","semua projek boleh diterima serentak tanpa had","projek tidak memerlukan sebarang pelaburan permulaan","projek dinilai tanpa mengambil kira kos modal"], a:0},
+{t:"Belanjawan Modal", q:"Kategori aliran tunai bagi sesuatu projek belanjawan modal ialah __.", o:["perbelanjaan permulaan, aliran tunai operasi, dan aliran tunai penamat","aliran tunai masuk sahaja","kos tetap dan kos berubah sahaja","hasil jualan dan kos jualan sahaja"], a:0},
+{t:"Belanjawan Modal", q:"Kadar Pulangan Dalaman (KPD/IRR) ialah kadar diskaun yang __.", o:["menyamakan nilai kini aliran tunai masuk dengan pelaburan permulaan (NKB = 0)","memaksimumkan hasil jualan syarikat","meminimumkan kos tetap projek","menetapkan kadar cukai korporat"], a:0},
+{t:"Belanjawan Modal", q:"Jika KPD sesebuah projek melebihi kos modal syarikat, keputusan yang sesuai ialah __.", o:["terima projek","tolak projek","tiada keputusan boleh dibuat","tangguhkan sehingga kadar faedah berubah"], a:0},
+
+// ---------- TOPIK: LEVERAJ (80-94) ----------
+{t:"Leveraj", q:"Leveraj operasi merujuk kepada penggunaan __.", o:["kos tetap operasi dalam proses pengeluaran barangan atau perkhidmatan","kos berubah sahaja dalam operasi","hutang jangka panjang untuk membiayai operasi","ekuiti pemegang saham sahaja"], a:0},
+{t:"Leveraj", q:"Leveraj kewangan merujuk kepada kesan penggunaan __.", o:["kos/caj kewangan tetap (seperti faedah pinjaman) ke atas pendapatan sesaham","kos penyimpanan inventori","kos pengiklanan produk","kos susut nilai peralatan pejabat sahaja"], a:0},
+{t:"Leveraj", q:"Leveraj gabungan (combined leverage) merupakan __.", o:["gabungan kesan leveraj operasi dan leveraj kewangan ke atas EPS","hanya leveraj operasi","hanya leveraj kewangan","nisbah hutang kepada ekuiti"], a:0},
+{t:"Leveraj", q:"Syarikat mempunyai kos tetap RM120,000, harga jualan seunit RM40, dan kos berubah seunit RM24. Hitung Titik Pulang Modal dalam unit.", o:["5,000 unit","6,000 unit","7,500 unit","10,000 unit"], a:2},
+{t:"Leveraj", q:"Berdasarkan Titik Pulang Modal 7,500 unit pada harga RM40 seunit, hitung Titik Pulang Modal dalam RM.", o:["RM180,000","RM240,000","RM300,000","RM360,000"], a:2},
+{t:"Leveraj", q:"Syarikat mempunyai Jualan RM400,000, jumlah kos berubah RM240,000, dan kos tetap RM80,000. Hitung Darjah Leveraj Operasi (DLO).", o:["1.5x","2.0x","2.5x","3.0x"], a:1},
+{t:"Leveraj", q:"Syarikat mempunyai EBIT RM80,000 dan perbelanjaan faedah RM20,000. Hitung Darjah Leveraj Kewangan (DLK).", o:["1.00x","1.20x","1.33x","1.50x"], a:2},
+{t:"Leveraj", q:"Berdasarkan DLO 2.0x dan DLK 1.33x, hitung Darjah Leveraj Gabungan (DLG).", o:["1.33x","2.00x","2.67x","3.33x"], a:2},
+{t:"Leveraj", q:"DLO yang tinggi menunjukkan __.", o:["perubahan kecil dalam jualan akan menyebabkan perubahan besar dalam EBIT","syarikat tidak mempunyai kos tetap operasi langsung","risiko perniagaan syarikat adalah rendah","EBIT tidak terjejas oleh perubahan jualan"], a:0},
+{t:"Leveraj", q:"DLK yang tinggi menunjukkan __.", o:["syarikat mempunyai risiko kewangan yang lebih tinggi akibat penggunaan hutang yang besar","syarikat tidak mempunyai sebarang hutang","EPS tidak sensitif kepada perubahan EBIT","kos faedah adalah sifar"], a:0},
+{t:"Leveraj", q:"Kesan kegagalan leveraj kewangan (apabila kadar pulangan pelaburan lebih rendah daripada kos hutang) ialah __.", o:["peningkatan mendadak dalam EPS","penurunan dalam pendapatan sesaham (EPS)","penurunan kos faedah secara automatik","peningkatan kadar pulangan pemegang saham"], a:1},
+{t:"Leveraj", q:"Margin sumbangan (contribution margin) dikira sebagai __.", o:["harga jualan seunit tolak kos berubah seunit","harga jualan seunit tolak kos tetap seunit","jumlah jualan tolak jumlah kos tetap","kos tetap dibahagi unit jualan"], a:0},
+{t:"Leveraj", q:"Kos tetap operasi berbeza daripada kos berubah kerana kos tetap __.", o:["berubah mengikut kuantiti pengeluaran secara langsung","kekal sama tanpa mengira tahap pengeluaran dalam jangka pendek","hanya wujud semasa cuti operasi","sentiasa lebih rendah daripada kos berubah"], a:1},
+{t:"Leveraj", q:"Risiko perniagaan (business risk) dikaitkan terutamanya dengan __.", o:["leveraj operasi dan struktur kos tetap syarikat","leveraj kewangan sahaja","polisi dividen sahaja","kadar cukai korporat"], a:0},
+{t:"Leveraj", q:"Pendapatan Sesaham (EPS) ditakrifkan sebagai __.", o:["pendapatan bersih yang tersedia untuk saham biasa dibahagi bilangan saham biasa terbitan","jumlah dividen dibahagi harga saham","jumlah jualan dibahagi bilangan saham","EBIT dibahagi bilangan pekerja"], a:0},
+
+// ---------- TOPIK: MODAL KERJA & CAMPURAN (95-100) ----------
+{t:"Modal Kerja", q:"Modal kerja ditakrifkan sebagai __.", o:["Aset Semasa tolak Liabiliti Semasa","Aset Tetap tolak Liabiliti Semasa","Jumlah Aset tolak Jumlah Liabiliti","Ekuiti pemegang saham sahaja"], a:0},
+{t:"Modal Kerja", q:"Pendekatan sederhana (moderate/matching approach) dalam pengurusan modal kerja mencadangkan __.", o:["aset semasa tetap dibiayai oleh sumber jangka panjang manakala aset semasa bermusim dibiayai sumber jangka pendek","semua aset dibiayai sepenuhnya oleh hutang jangka pendek","semua aset dibiayai sepenuhnya oleh hutang jangka panjang","tiada pembiayaan diperlukan untuk aset semasa"], a:0},
+{t:"Modal Kerja", q:"Pendekatan agresif dalam pengurusan modal kerja menggunakan __ berbanding pendekatan sederhana.", o:["lebih banyak pembiayaan jangka pendek yang berkos rendah tetapi berisiko tinggi","lebih banyak pembiayaan jangka panjang sahaja","tiada pembiayaan langsung","hanya ekuiti pemegang saham"], a:0},
+{t:"Modal Kerja", q:"Pendekatan konservatif dalam pengurusan modal kerja bercirikan __.", o:["penggunaan pembiayaan jangka panjang yang lebih tinggi untuk mengurangkan risiko kecairan walaupun kosnya lebih tinggi","penggunaan pembiayaan jangka pendek sepenuhnya","tiada langsung modal kerja disediakan","risiko kecairan yang paling tinggi berbanding pendekatan lain"], a:0},
+{t:"Modal Kerja", q:"Kitaran penukaran tunai (cash conversion cycle) terdiri daripada komponen __.", o:["tempoh penukaran inventori, tempoh kutipan ABT, dan tempoh bayaran ABB","kadar cukai, kadar faedah, dan kadar dividen","hanya tempoh kutipan ABT","hanya kadar pulangan pelaburan"], a:0},
+{t:"Modal Kerja", q:"Objektif utama pengurusan modal kerja ialah __.", o:["mengimbangi keperluan kecairan (aset semasa) dengan keuntungan syarikat secara optimum","memaksimumkan hutang jangka pendek semata-mata","meminimumkan semua jenis aset semasa kepada sifar","mengabaikan risiko kecairan demi keuntungan"], a:0},
+];
+
+/* =========================================================
+   DATA BANK — SOALAN SUBJEKTIF (10 set × 3 sub-soalan)
+   ========================================================= */
+const ESSAY = [
+{
+  title:"Soalan 1 — Pengurusan Tunai",
+  total:"20 markah",
+  parts:[
+    {label:"(a)", q:"Nyatakan DUA (2) objektif utama pengurusan tunai dalam sesebuah syarikat.", marks:"4 markah", min:40,
+     model:"1. Mengekalkan tahap kecairan yang optimum — syarikat perlu mempunyai tunai yang mencukupi untuk memenuhi keperluan operasi harian (membayar gaji, pembekal, hutang tertunggak) tanpa memegang tunai berlebihan yang tidak produktif.\n2. Memaksimumkan kadar pulangan ke atas baki tunai lebihan — sebarang lebihan tunai yang tidak diperlukan segera hendaklah dilaburkan dalam sekuriti boleh pasar bagi menjana pulangan.\n\nCadangan pemarkahan: 2 markah bagi setiap objektif yang dinyatakan DAN dihuraikan dengan tepat (Nyatakan sahaja tanpa huraian = 1 markah setiap satu)."},
+    {label:"(b)", q:"Terangkan maksud Sistem Akaun Baki Sifar (Zero Balance Account).", marks:"4 markah", min:40,
+     model:"Sistem Akaun Baki Sifar ialah kaedah pengurusan tunai berpusat di mana setiap akaun cawangan/unit operasi syarikat sentiasa dikekalkan pada baki SIFAR pada penutupan setiap hari. Apabila cek dikeluarkan oleh cawangan, dana akan dipindahkan secara automatik daripada akaun induk (master account) syarikat untuk menampung cek tersebut. Ini membolehkan syarikat memusatkan kawalan tunai, mengurangkan lebihan baki yang tidak produktif di pelbagai akaun, serta memaksimumkan tunai yang boleh dilaburkan di peringkat pusat.\n\nCadangan pemarkahan: 2 markah — konsep asas (baki sifar setiap hari); 2 markah — mekanisme pemindahan automatik daripada akaun induk & manfaat pemusatan kawalan tunai."},
+    {label:"(c)", q:"Syarikat Nuranee Sdn. Bhd. menganggarkan jualan tahunan sebanyak RM90,000,000. Prosedur baharu yang dicadangkan dapat mengurangkan bilangan hari apungan sebanyak 3 hari. Kadar pulangan tahunan bagi pelaburan sekuriti boleh pasar ialah 7%. Andaikan 365 hari setahun.\n\nHitungkan:\n(i) Kutipan harian jualan syarikat.\n(ii) Penjimatan bersih tahunan yang diperoleh syarikat.", marks:"12 markah", min:60,
+     model:"(i) Kutipan Harian Jualan = Jumlah Jualan Tahunan ÷ Bilangan Hari Setahun\n= RM90,000,000 ÷ 365\n= RM246,575.34\n\n(ii) Penjimatan Bersih Tahunan = Kutipan Harian × Bilangan Hari Apungan Dikurangkan × Kadar Pulangan Tahunan\n= RM246,575.34 × 3 × 7%\n= RM51,780.82\n\nKesimpulan: Syarikat berpotensi menjimatkan lebih kurang RM51,780.82 setahun sekiranya prosedur baharu ini dilaksanakan.\n\nCadangan pemarkahan: (i) 4 markah — rumus betul (2m) + jawapan tepat (2m). (ii) 8 markah — rumus betul (3m) + gantian nilai betul (3m) + jawapan akhir tepat (2m)."}
+  ]
+},
+{
+  title:"Soalan 2 — Akaun Belum Terima",
+  total:"20 markah",
+  parts:[
+    {label:"(a)", q:"Nyatakan maksud Akaun Belum Terima (ABT).", marks:"4 markah", min:40,
+     model:"Akaun Belum Terima ialah baki terhutang atau amaun yang belum dijelaskan oleh pelanggan hasil daripada jualan barangan atau perkhidmatan secara kredit. Ia mewakili aset semasa syarikat kerana wujud jangkaan kutipan tunai pada masa hadapan daripada pelanggan tersebut, dan tahap pelaburannya bergantung terutamanya kepada peratusan jualan kredit berbanding jumlah jualan keseluruhan syarikat.\n\nCadangan pemarkahan: 2 markah — definisi asas (baki terhutang pelanggan); 2 markah — kaitan dengan jualan kredit / sifat sebagai aset semasa."},
+    {label:"(b)", q:"Terangkan maksud syarat kredit \"3/15, bersih 45\".", marks:"6 markah", min:40,
+     model:"Syarat kredit \"3/15, bersih 45\" bermaksud pelanggan akan menerima diskaun tunai sebanyak 3% daripada harga invois sekiranya pembayaran dijelaskan dalam tempoh 15 hari pertama daripada tarikh invois (tempoh diskaun). Sekiranya pelanggan tidak mengambil diskaun tersebut, jumlah penuh invois (tanpa diskaun) mesti dijelaskan sepenuhnya dalam tempoh 45 hari (tempoh kredit maksimum), tanpa sebarang diskaun ditawarkan selepas hari ke-15.\n\nCadangan pemarkahan: 2 markah — maksud diskaun 3% dalam 15 hari; 2 markah — maksud bersih 45 (bayaran penuh tanpa diskaun); 2 markah — kejelasan & ketepatan huraian keseluruhan."},
+    {label:"(c)", q:"Sebuah invois bernilai RM12,000 dikeluarkan dengan syarat kredit \"3/15, bersih 45\".\n(i) Hitung amaun yang perlu dibayar oleh pelanggan jika bayaran dibuat pada hari ke-12.\n(ii) Hitung kos efektif kredit yang ditanggung oleh pelanggan sekiranya membayar pada hari terakhir tempoh kredit (guna 360 hari setahun).", marks:"10 markah", min:60,
+     model:"(i) Amaun bayaran dalam tempoh diskaun = RM12,000 × (1 - 0.03) = RM12,000 × 0.97 = RM11,640\n\n(ii) Kos Efektif Kredit = [Diskaun% ÷ (100% - Diskaun%)] × [360 ÷ (Tempoh Kredit - Tempoh Diskaun)]\n= [3% ÷ 97%] × [360 ÷ (45-15)]\n= 0.0309 × 12\n= 0.3711 atau 37.11%\n\nKesimpulan: Kos efektif sebanyak 37.11% adalah sangat tinggi berbanding kadar faedah pinjaman bank biasa — ini menunjukkan pelanggan sepatutnya mengambil diskaun tunai berbanding melangatkan bayaran ke hari ke-45 jika mempunyai akses kepada pembiayaan lain yang lebih murah.\n\nCadangan pemarkahan: (i) 3 markah — kiraan tepat. (ii) 7 markah — rumus betul (3m), gantian & kiraan betul (3m), interpretasi/kesimpulan (1m)."}
+  ]
+},
+{
+  title:"Soalan 3 — Pengurusan Inventori",
+  total:"20 markah",
+  parts:[
+    {label:"(a)", q:"Bezakan antara inventori bahan mentah dengan inventori kerja dalam proses.", marks:"4 markah", min:40,
+     model:"Inventori bahan mentah ialah bahan asas yang belum melalui sebarang proses pengilangan dan akan digunakan sebagai input dalam pengeluaran produk. Inventori kerja dalam proses pula ialah barangan peringkat perantaraan iaitu bahan yang telah mengalami SEBAHAGIAN proses pengilangan tetapi belum lagi menjadi produk siap sedia dijual. Perbezaan utamanya terletak pada tahap pemprosesan — bahan mentah belum diproses langsung manakala kerja dalam proses sedang dalam pengeluaran.\n\nCadangan pemarkahan: 2 markah setiap definisi yang tepat (bahan mentah + kerja dalam proses)."},
+    {label:"(b)", q:"Nyatakan EMPAT (4) kepentingan kawalan inventori kepada sesebuah syarikat.", marks:"8 markah", min:40,
+     model:"1. Mengelakkan kekurangan stok yang boleh menyebabkan kelewatan pengeluaran dan kehilangan jualan/pelanggan.\n2. Mengelakkan lebihan stok yang meningkatkan kos penyimpanan serta risiko inventori usang.\n3. Meminimumkan jumlah kos inventori keseluruhan (kos penyimpanan + kos tempahan) melalui perancangan yang sistematik.\n4. Memastikan kelancaran proses pengeluaran dan operasi perniagaan tanpa gangguan akibat bekalan tidak menentu.\n\nCadangan pemarkahan: 2 markah bagi setiap kepentingan yang dinyatakan DAN dihuraikan dengan jelas (maksimum 4 daripada senarai atau kepentingan lain yang munasabah)."},
+    {label:"(c)", q:"Syarikat Delima Enterprise mempunyai maklumat berikut:\nPermintaan tahunan = 18,000 unit\nKos tempahan = RM45 setiap pesanan\nKos penyimpanan = RM0.90 seunit setahun\n\n(i) Hitung Kuantiti Pesanan Ekonomi (EOQ).\n(ii) Hitung Jumlah Kos Inventori pada tahap EOQ.", marks:"8 markah", min:50,
+     model:"(i) EOQ = √[2(D)(O) / C]\n= √[2 × 18,000 × 45 / 0.90]\n= √[1,620,000 / 0.90]\n= √1,800,000\n= 1,341.64 ≈ 1,342 unit\n\n(ii) Jumlah Kos Inventori = Kos Penyimpanan + Kos Tempahan\n= C(Q/2) + O(D/Q)\n= 0.90(1,342/2) + 45(18,000/1,342)\n= 0.90(671) + 45(13.41)\n= RM603.90 + RM603.45\n≈ RM1,207.35\n\nCadangan pemarkahan: (i) 4 markah — rumus (1m), gantian (1m), jawapan tepat (2m). (ii) 4 markah — rumus (1m), gantian & kiraan (2m), jawapan akhir (1m)."}
+  ]
+},
+{
+  title:"Soalan 4 — Pembiayaan Jangka Pendek",
+  total:"20 markah",
+  parts:[
+    {label:"(a)", q:"Jelaskan maksud pembiayaan tidak bercagar dan berikan DUA (2) contohnya.", marks:"6 markah", min:40,
+     model:"Pembiayaan tidak bercagar ialah bentuk pembiayaan jangka pendek yang tidak memerlukan sebarang aset syarikat dijadikan cagaran atau jaminan kepada pemberi pinjaman. Kelulusannya lebih bergantung kepada kredibiliti kewangan dan reputasi kredit syarikat peminjam.\n\nContoh:\n1. Kredit perdagangan (trade credit) daripada pembekal.\n2. Pinjaman berjangka pendek tanpa cagaran daripada bank komersial (unsecured bank loan).\n\nCadangan pemarkahan: 2 markah — definisi tepat; 4 markah — 2 markah setiap contoh yang sah."},
+    {label:"(b)", q:"Terangkan TIGA (3) kebaikan pembiayaan jangka pendek berbanding pembiayaan jangka panjang.", marks:"6 markah", min:40,
+     model:"1. Kos yang lebih rendah — kadar faedah pembiayaan jangka pendek secara amnya lebih rendah berbanding pembiayaan jangka panjang kerana risiko kepada pemberi pinjaman lebih rendah.\n2. Fleksibiliti — syarikat boleh menyesuaikan jumlah pembiayaan mengikut keperluan modal kerja bermusim tanpa terikat dalam jangka masa panjang.\n3. Proses kelulusan yang lebih pantas dan mudah — tidak memerlukan prosedur kompleks seperti terbitan bon atau saham.\n\nCadangan pemarkahan: 2 markah bagi setiap kebaikan yang dinyatakan dan dihuraikan (mana-mana 3 daripada senarai yang munasabah)."},
+    {label:"(c)", q:"Kedai Runcit Alam Perwira sedang berunding dengan Bank Maju untuk meminjam RM40,000 selama setahun. Bank menawarkan DUA alternatif:\n\nAlternatif A: Kadar tahunan 14% tanpa baki pampasan, faedah dibayar akhir tahun.\nAlternatif B: Kadar tahunan 10% dengan syarat baki pampasan 20%, faedah dibayar akhir tahun.\n\nKira kos efektif bagi kedua-dua alternatif dan cadangkan alternatif yang lebih baik.", marks:"8 markah", min:50,
+     model:"Alternatif A:\nKos Efektif = Faedah ÷ Jumlah Pinjaman\n= (RM40,000 × 14%) ÷ RM40,000\n= RM5,600 ÷ RM40,000\n= 14%\n\nAlternatif B:\nFaedah = RM40,000 × 10% = RM4,000\nBaki Pampasan = RM40,000 × 20% = RM8,000\nJumlah Pinjaman Boleh Guna = RM40,000 - RM8,000 = RM32,000\nKos Efektif = RM4,000 ÷ RM32,000 = 12.5%\n\nKesimpulan: Alternatif B mempunyai kos efektif lebih rendah (12.5%) berbanding Alternatif A (14%). Oleh itu, Kedai Runcit Alam Perwira sebaiknya memilih Alternatif B kerana kos pembiayaannya lebih murah walaupun kadar nominal ditawarkan lebih rendah lagi berbanding kelihatan pada pandangan pertama.\n\nCadangan pemarkahan: 3 markah bagi setiap alternatif (rumus + kiraan tepat) = 6 markah; 2 markah bagi cadangan & justifikasi yang tepat."}
+  ]
+},
+{
+  title:"Soalan 5 — Pembiayaan Jangka Panjang (Saham & Bon)",
+  total:"20 markah",
+  parts:[
+    {label:"(a)", q:"Nyatakan TIGA (3) perbezaan antara saham biasa dan saham keutamaan.", marks:"9 markah", min:40,
+     model:"1. Hak mengundi — Pemegang saham biasa mempunyai hak mengundi dalam mesyuarat agung syarikat, manakala pemegang saham keutamaan biasanya TIDAK mempunyai hak mengundi.\n2. Kadar dividen — Saham keutamaan menerima kadar dividen TETAP yang ditentukan terlebih dahulu, manakala dividen saham biasa berubah-ubah mengikut prestasi keuntungan syarikat dan budi bicara lembaga pengarah.\n3. Keutamaan tuntutan — Semasa pembubaran syarikat, pemegang saham keutamaan mempunyai keutamaan menerima bayaran balik modal berbanding pemegang saham biasa (tetapi selepas pemegang bon/pemiutang).\n\nCadangan pemarkahan: 3 markah bagi setiap perbezaan yang dinyatakan dengan jelas dan tepat."},
+    {label:"(b)", q:"Terangkan DUA (2) persamaan antara saham biasa dan saham keutamaan.", marks:"4 markah", min:40,
+     model:"1. Kedua-duanya mewakili instrumen ekuiti (pemilikan) syarikat, bukan hutang, dan tidak mempunyai tarikh matang tetap.\n2. Kedua-dua jenis saham berpotensi memberikan pulangan kepada pelabur dalam bentuk dividen, dan pembayaran dividen bagi kedua-duanya tidak boleh ditolak cukai (tidak seperti faedah bon).\n\nCadangan pemarkahan: 2 markah bagi setiap persamaan yang sah dan tepat."},
+    {label:"(c)", q:"Sebuah bon dinilai dengan kadar faedah kupon 9%, nilai par RM2,000, dan harga pasaran semasa RM750.\n(i) Hitung hasil semasa (current yield) bon tersebut.\n(ii) Berikan interpretasi ringkas mengenai hasil semasa yang diperoleh.", marks:"7 markah", min:40,
+     model:"(i) Faedah Kupon Tahunan = RM2,000 × 9% = RM180\nHasil Semasa = Faedah Kupon Tahunan ÷ Harga Pasaran\n= RM180 ÷ RM750\n= 0.24 atau 24%\n\n(ii) Interpretasi: Hasil semasa 24% adalah jauh lebih tinggi berbanding kadar kupon asal 9%. Ini berlaku kerana bon didagangkan pada harga pasaran yang jauh lebih rendah berbanding nilai parnya (RM750 vs RM2,000), yang mungkin mencerminkan peningkatan risiko kredit penerbit atau kenaikan kadar faedah pasaran secara umum sejak bon diterbitkan.\n\nCadangan pemarkahan: (i) 5 markah — rumus (2m), kiraan betul (2m), jawapan tepat (1m). (ii) 2 markah — interpretasi yang munasabah dan releven."}
+  ]
+},
+{
+  title:"Soalan 6 — Belanjawan Modal: Nilai Kini Bersih",
+  total:"20 markah",
+  parts:[
+    {label:"(a)", q:"Nyatakan maksud Nilai Kini Bersih (NKB).", marks:"3 markah", min:30,
+     model:"Nilai Kini Bersih (NKB) ialah jumlah nilai kini aliran tunai masuk masa hadapan sesebuah projek pelaburan, didiskaunkan pada kadar kos modal, ditolak dengan pelaburan permulaan projek tersebut. NKB mengukur nilai tambahan (dalam ringgit semasa) yang akan diperoleh syarikat sekiranya projek dilaksanakan.\n\nCadangan pemarkahan: 3 markah bagi definisi lengkap yang menyebut nilai kini aliran tunai TOLAK pelaburan permulaan."},
+    {label:"(b)", q:"Terangkan TIGA (3) komponen kategori aliran tunai yang perlu dipertimbangkan dalam belanjawan modal.", marks:"9 markah", min:40,
+     model:"1. Perbelanjaan permulaan (initial outlay) — kos pelaburan awal termasuk kos pembelian aset, kos pemasangan, dan sebarang perubahan modal kerja bersih pada permulaan projek.\n2. Aliran tunai operasi sepanjang hayat projek (differential operating cash flows) — perbezaan aliran tunai tahunan (selepas cukai) yang dijana oleh projek sepanjang tempoh hayatnya, termasuk kesan penjimatan kos dan susut nilai.\n3. Aliran tunai penamat (terminal cash flow) — aliran tunai yang berlaku pada akhir hayat projek, seperti nilai sisa aset dan pemulihan modal kerja bersih yang terikat.\n\nCadangan pemarkahan: 3 markah bagi setiap komponen yang dinyatakan dan dihuraikan dengan tepat."},
+    {label:"(c)", q:"Syarikat Zenit Maju mempertimbangkan sebuah projek yang memerlukan pelaburan permulaan RM80,000. Aliran tunai dijangka seperti berikut, dengan kadar pulangan dikehendaki 10%:\n\nTahun 1: RM30,000 (faktor NK 0.909)\nTahun 2: RM30,000 (faktor NK 0.826)\nTahun 3: RM30,000 (faktor NK 0.751)\n\nHitung Nilai Kini Bersih (NKB) projek dan nyatakan sama ada projek harus diterima.", marks:"8 markah", min:50,
+     model:"Nilai Kini Aliran Tunai = RM30,000 × (0.909 + 0.826 + 0.751)\n= RM30,000 × 2.486\n= RM74,580\n\nNKB = Nilai Kini Aliran Tunai - Pelaburan Permulaan\n= RM74,580 - RM80,000\n= -RM5,420\n\nKeputusan: Oleh kerana NKB adalah NEGATIF (-RM5,420), projek ini SEHARUSNYA DITOLAK kerana ia tidak akan menambah nilai kepada syarikat pada kadar pulangan dikehendaki 10%.\n\nCadangan pemarkahan: 5 markah — kiraan nilai kini & NKB yang tepat (rumus 2m, gantian & kiraan 2m, jawapan akhir 1m); 3 markah — keputusan (terima/tolak) beserta justifikasi yang konsisten dengan pengiraan."}
+  ]
+},
+{
+  title:"Soalan 7 — Belanjawan Modal: Tempoh Bayaran Balik & Indeks Keberuntungan",
+  total:"20 markah",
+  parts:[
+    {label:"(a)", q:"Nyatakan DUA (2) kelebihan dan DUA (2) kekurangan kaedah Tempoh Bayaran Balik.", marks:"8 markah", min:40,
+     model:"Kelebihan:\n1. Mudah dan cepat dikira serta difahami oleh pengurusan.\n2. Berguna sebagai penunjuk kecairan/risiko projek — tempoh bayaran balik yang pendek menunjukkan modal dipulihkan lebih cepat.\n\nKekurangan:\n1. Tidak mengambil kira nilai masa wang (kecuali kaedah diskaun digunakan).\n2. Mengabaikan sebarang aliran tunai yang berlaku SELEPAS tempoh bayaran balik tercapai, sekali gus mungkin menolak projek yang menguntungkan dalam jangka panjang.\n\nCadangan pemarkahan: 2 markah bagi setiap kelebihan/kekurangan yang sah (maksimum 4 item)."},
+    {label:"(b)", q:"Projek Delta memerlukan pelaburan permulaan RM160,000 dengan aliran tunai sebagai berikut: Tahun 1 RM40,000, Tahun 2 RM50,000, Tahun 3 RM45,000, Tahun 4 RM60,000, Tahun 5 RM35,000. Hitung Tempoh Bayaran Balik Projek Delta.", marks:"6 markah", min:40,
+     model:"Aliran Tunai Kumulatif:\nTahun 1: RM40,000 (Kumulatif: RM40,000)\nTahun 2: RM50,000 (Kumulatif: RM90,000)\nTahun 3: RM45,000 (Kumulatif: RM135,000)\nTahun 4: RM60,000 (Kumulatif: RM195,000)\n\nPelaburan RM160,000 dipulihkan sepenuhnya dalam Tahun 4.\nBaki diperlukan pada awal Tahun 4 = RM160,000 - RM135,000 = RM25,000\nPecahan Tahun 4 = RM25,000 ÷ RM60,000 = 0.42\n\nTempoh Bayaran Balik = 3 + 0.42 = 3.42 tahun\n\nCadangan pemarkahan: 3 markah — kiraan kumulatif yang betul; 3 markah — pecahan tahun & jawapan akhir yang tepat."},
+    {label:"(c)", q:"Sebuah projek mempunyai nilai kini aliran tunai masuk sebanyak RM185,000 dan pelaburan permulaan RM160,000. Hitung Indeks Keberuntungan (Profitability Index) projek tersebut dan nyatakan keputusan penerimaannya.", marks:"6 markah", min:40,
+     model:"Indeks Keberuntungan = Nilai Kini Aliran Tunai Masuk ÷ Pelaburan Permulaan\n= RM185,000 ÷ RM160,000\n= 1.156 atau 1.16\n\nKeputusan: Oleh kerana Indeks Keberuntungan MELEBIHI 1.0 (1.16 > 1.0), projek ini harus DITERIMA kerana nilai kini pulangan projek melebihi kos pelaburan awalnya.\n\nCadangan pemarkahan: 4 markah — rumus & kiraan tepat; 2 markah — keputusan & justifikasi yang konsisten (PI > 1 = terima)."}
+  ]
+},
+{
+  title:"Soalan 8 — Leveraj Operasi & Titik Pulang Modal",
+  total:"20 markah",
+  parts:[
+    {label:"(a)", q:"Jelaskan maksud leveraj operasi dan hubungkaitnya dengan risiko perniagaan.", marks:"5 markah", min:40,
+     model:"Leveraj operasi merujuk kepada penggunaan kos tetap operasi (seperti sewa, susut nilai mesin, gaji tetap) dalam proses pengeluaran barangan atau perkhidmatan syarikat. Semakin tinggi peratusan kos tetap dalam struktur kos syarikat, semakin tinggi darjah leveraj operasinya. Ini bermakna sedikit perubahan dalam jualan akan menyebabkan perubahan yang lebih besar (secara berkadar) dalam EBIT/pendapatan operasi. Oleh itu, leveraj operasi yang tinggi meningkatkan risiko perniagaan (business risk) syarikat kerana keuntungan menjadi lebih sensitif kepada turun naik jualan.\n\nCadangan pemarkahan: 2 markah — definisi leveraj operasi; 3 markah — huraian hubungan dengan risiko perniagaan."},
+    {label:"(b)", q:"Syarikat Lentera Jaya mempunyai kos tetap RM90,000, harga jualan seunit RM25, dan kos berubah seunit RM15.\n(i) Hitung Titik Pulang Modal dalam unit.\n(ii) Hitung Titik Pulang Modal dalam RM.", marks:"7 markah", min:40,
+     model:"(i) Margin Sumbangan Seunit = Harga Jualan - Kos Berubah = RM25 - RM15 = RM10\nTitik Pulang Modal (unit) = Kos Tetap ÷ Margin Sumbangan Seunit\n= RM90,000 ÷ RM10\n= 9,000 unit\n\n(ii) Titik Pulang Modal (RM) = Titik Pulang Modal (unit) × Harga Jualan Seunit\n= 9,000 × RM25\n= RM225,000\n\nCadangan pemarkahan: (i) 4 markah — rumus (1m), kiraan margin sumbangan (1m), jawapan tepat (2m). (ii) 3 markah — kiraan & jawapan tepat."},
+    {label:"(c)", q:"Jika Syarikat Lentera Jaya menjual 12,000 unit (melebihi Titik Pulang Modal), dengan jualan RM300,000, jumlah kos berubah RM180,000, dan kos tetap RM90,000, hitung Darjah Leveraj Operasi (DLO) syarikat pada tahap jualan ini.", marks:"8 markah", min:40,
+     model:"DLO = (S - VQ) ÷ (S - VQ - FC)\n= (RM300,000 - RM180,000) ÷ (RM300,000 - RM180,000 - RM90,000)\n= RM120,000 ÷ RM30,000\n= 4.0x\n\nInterpretasi: DLO sebanyak 4.0x bermaksud setiap 1% perubahan dalam jualan akan menyebabkan perubahan sebanyak 4% dalam EBIT syarikat. Ini menunjukkan syarikat mempunyai risiko perniagaan yang agak tinggi kerana kesan pembesaran (leverage effect) daripada kos tetap yang tinggi berbanding margin sumbangan.\n\nCadangan pemarkahan: 5 markah — rumus & kiraan tepat; 3 markah — interpretasi yang tepat dan releven."}
+  ]
+},
+{
+  title:"Soalan 9 — Leveraj Kewangan & Leveraj Gabungan",
+  total:"20 markah",
+  parts:[
+    {label:"(a)", q:"Bezakan antara leveraj kewangan dan leveraj gabungan.", marks:"6 markah", min:40,
+     model:"Leveraj kewangan mengukur kesan penggunaan kos kewangan tetap (seperti faedah pinjaman dan dividen saham keutamaan) ke atas Pendapatan Sesaham (EPS) — iaitu bagaimana perubahan dalam EBIT diterjemahkan kepada perubahan dalam EPS akibat struktur modal (hutang) syarikat.\n\nLeveraj gabungan pula mengukur kesan KESELURUHAN kedua-dua leveraj operasi DAN leveraj kewangan ke atas EPS — iaitu bagaimana perubahan dalam JUALAN akhirnya diterjemahkan kepada perubahan dalam EPS, merangkumi kedua-dua peringkat kos tetap operasi dan kos kewangan tetap.\n\nCadangan pemarkahan: 3 markah bagi setiap konsep yang dihuraikan dengan tepat dan jelas perbezaannya."},
+    {label:"(b)", q:"Penyata Pendapatan Syarikat Warisan Emas adalah seperti berikut:\nJualan: RM500,000\nKos Berubah: RM280,000\nKos Tetap: RM120,000\nFaedah: RM25,000\n\nHitung:\n(i) Darjah Leveraj Operasi (DLO)\n(ii) Darjah Leveraj Kewangan (DLK)", marks:"10 markah", min:50,
+     model:"EBIT = Jualan - Kos Berubah - Kos Tetap = RM500,000 - RM280,000 - RM120,000 = RM100,000\n\n(i) DLO = (S - VQ) ÷ (S - VQ - FC)\n= (RM500,000 - RM280,000) ÷ RM100,000\n= RM220,000 ÷ RM100,000\n= 2.20x\n\n(ii) DLK = EBIT ÷ (EBIT - Faedah)\n= RM100,000 ÷ (RM100,000 - RM25,000)\n= RM100,000 ÷ RM75,000\n= 1.33x\n\nCadangan pemarkahan: (i) 5 markah — kiraan EBIT & DLO tepat. (ii) 5 markah — kiraan DLK tepat."},
+    {label:"(c)", q:"Berdasarkan DLO = 2.20x dan DLK = 1.33x pada bahagian (b), hitung Darjah Leveraj Gabungan (DLG) dan berikan satu interpretasi ringkas.", marks:"4 markah", min:30,
+     model:"DLG = DLO × DLK\n= 2.20 × 1.33\n= 2.93x (lebih kurang)\n\nInterpretasi: DLG 2.93x bermaksud setiap 1% perubahan dalam jualan syarikat akan menyebabkan perubahan lebih kurang 2.93% dalam Pendapatan Sesaham (EPS), merangkumi kesan gabungan kos tetap operasi dan kos kewangan tetap yang ditanggung oleh syarikat.\n\nCadangan pemarkahan: 2 markah — kiraan DLG tepat; 2 markah — interpretasi yang munasabah."}
+  ]
+},
+{
+  title:"Soalan 10 — Modal Kerja & Pendekatan Pembiayaan",
+  total:"20 markah",
+  parts:[
+    {label:"(a)", q:"Nyatakan definisi modal kerja dan jelaskan objektif utama pengurusannya.", marks:"5 markah", min:40,
+     model:"Modal kerja ditakrifkan sebagai Aset Semasa tolak Liabiliti Semasa syarikat — ia mewakili dana yang digunakan untuk membiayai operasi harian perniagaan seperti inventori, akaun belum terima, dan tunai.\n\nObjektif utama pengurusan modal kerja ialah untuk mengimbangi dua matlamat yang sering bertentangan: (i) mengekalkan kecairan yang mencukupi bagi memenuhi obligasi jangka pendek, dan (ii) memaksimumkan keuntungan syarikat dengan tidak membiarkan terlalu banyak dana terikat secara tidak produktif dalam aset semasa.\n\nCadangan pemarkahan: 2 markah — definisi tepat (Aset Semasa - Liabiliti Semasa); 3 markah — huraian objektif (keseimbangan kecairan vs keuntungan)."},
+    {label:"(b)", q:"Dengan bantuan huraian, bezakan antara Pendekatan Sederhana (Matching) dan Pendekatan Agresif dalam pembiayaan modal kerja.", marks:"9 markah", min:40,
+     model:"Pendekatan Sederhana (Matching Approach): Syarikat memadankan tempoh matang sumber pembiayaan dengan tempoh keperluan aset — aset semasa TETAP (permanent current assets) dan aset tetap dibiayai melalui sumber pembiayaan JANGKA PANJANG, manakala aset semasa BERMUSIM (fluctuating/temporary current assets) dibiayai melalui sumber pembiayaan JANGKA PENDEK. Pendekatan ini dianggap seimbang dari segi kos dan risiko.\n\nPendekatan Agresif: Syarikat menggunakan LEBIH BANYAK pembiayaan jangka pendek (yang kosnya lebih rendah) untuk membiayai sebahagian daripada aset semasa tetap, di samping aset semasa bermusim. Pendekatan ini meningkatkan potensi keuntungan (kerana kos pembiayaan lebih rendah) tetapi turut meningkatkan risiko kecairan syarikat kerana pergantungan yang tinggi kepada pembiayaan jangka pendek yang perlu diperbaharui secara kerap.\n\nCadangan pemarkahan: 4 markah bagi setiap pendekatan yang dihuraikan dengan tepat (definisi + ciri); 1 markah bagi perbandingan/kontras yang jelas antara kedua-duanya."},
+    {label:"(c)", q:"Syarikat Puncak Ceria mempunyai aset semasa tetap (permanent) bernilai RM200,000 dan aset semasa bermusim (fluctuating) bernilai RM80,000 pada waktu puncak operasi. Cadangkan bagaimana syarikat ini boleh membiayai aset tersebut mengikut Pendekatan Sederhana, dan bincangkan SATU risiko jika syarikat memilih Pendekatan Agresif sebaliknya.", marks:"6 markah", min:40,
+     model:"Cadangan mengikut Pendekatan Sederhana:\nAset semasa tetap RM200,000 (bersama aset tetap syarikat) hendaklah dibiayai menggunakan sumber pembiayaan JANGKA PANJANG seperti pinjaman bank jangka panjang, terbitan bon, atau ekuiti pemegang saham — kerana keperluan ini bersifat kekal sepanjang tahun.\n\nAset semasa bermusim RM80,000 pula hendaklah dibiayai menggunakan sumber pembiayaan JANGKA PENDEK seperti kredit perdagangan atau pinjaman berjangka pendek — kerana keperluan ini hanya timbul pada waktu puncak dan akan berkurangan selepas tempoh tersebut, sekali gus mengelakkan kos faedah jangka panjang yang tidak perlu.\n\nRisiko Pendekatan Agresif: Sekiranya syarikat membiayai sebahagian aset semasa tetap RM200,000 menggunakan pembiayaan jangka pendek, syarikat terdedah kepada RISIKO KECAIRAN yang tinggi — pembiayaan jangka pendek perlu diperbaharui (rollover) secara berkala, dan sekiranya bank enggan memperbaharui pinjaman atau kadar faedah pasaran meningkat mendadak, syarikat mungkin menghadapi kesukaran memenuhi obligasi bayaran dan terpaksa menjual aset secara terdesak.\n\nCadangan pemarkahan: 3 markah — cadangan pembiayaan yang tepat mengikut pendekatan sederhana; 3 markah — risiko yang munasabah & dihuraikan dengan jelas bagi pendekatan agresif."}
+  ]
+}
+];
+
+/* =========================================================
+   RENDER: MCQ TAB
+   ========================================================= */
+const mcqContainer = document.getElementById('mcqContainer');
+let mcqState = JSON.parse(localStorage.getItem('mcqState_pecutan') || '{}');
+
+function saveMcqState(){
+  try{ localStorage.setItem('mcqState_pecutan', JSON.stringify(mcqState)); }catch(e){}
+}
+
+function renderMcq(){
+  mcqContainer.innerHTML = '';
+  MCQ.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    const answered = mcqState[idx];
+
+    const meta = document.createElement('div');
+    meta.className = 'qmeta';
+    meta.innerHTML = `<span class="qnum">Soalan ${idx+1}</span><span class="qtopic">${item.t}</span>`;
+    card.appendChild(meta);
+
+    const qtext = document.createElement('div');
+    qtext.className = 'qtext';
+    qtext.textContent = item.q;
+    card.appendChild(qtext);
+
+    const opts = document.createElement('div');
+    opts.className = 'options';
+    const labels = ['A','B','C','D'];
+
+    item.o.forEach((optText, oi) => {
+      const opt = document.createElement('div');
+      opt.className = 'opt';
+      opt.innerHTML = `<span class="lab">${labels[oi]}.</span><span>${optText}</span>`;
+
+      if(answered !== undefined){
+        opt.classList.add('disabled');
+        if(oi === item.a){
+          opt.classList.add('correct');
+        } else if(oi === answered && answered !== item.a){
+          opt.classList.add('wrong');
+        } else {
+          opt.classList.add('dim');
+        }
+      } else {
+        opt.addEventListener('click', () => {
+          mcqState[idx] = oi;
+          saveMcqState();
+          renderMcq();
+          updateScoreStrip();
+        });
+      }
+      opts.appendChild(opt);
+    });
+
+    card.appendChild(opts);
+    mcqContainer.appendChild(card);
+  });
+}
+
+function updateScoreStrip(){
+  const answeredKeys = Object.keys(mcqState);
+  const answered = answeredKeys.length;
+  let correct = 0;
+  answeredKeys.forEach(k => { if(mcqState[k] === MCQ[k].a) correct++; });
+  document.getElementById('mcqAnswered').textContent = answered;
+  document.getElementById('mcqCorrect').textContent = correct;
+  document.getElementById('mcqPct').textContent = answered ? Math.round((correct/answered)*100) + '%' : '0%';
+}
+
+function resetMcq(){
+  if(!confirm('Set semula semua jawapan objektif?')) return;
+  mcqState = {};
+  saveMcqState();
+  renderMcq();
+  updateScoreStrip();
+}
+
+/* =========================================================
+   RENDER: ESSAY TAB
+   ========================================================= */
+const essayContainer = document.getElementById('essayContainer');
+
+function renderEssay(){
+  essayContainer.innerHTML = '';
+  ESSAY.forEach((set, si) => {
+    const card = document.createElement('div');
+    card.className = 'essaycard';
+
+    const head = document.createElement('div');
+    head.className = 'essayhead';
+    head.innerHTML = `<span class="essaytitle">${set.title}</span><span class="essaytotal">${set.total}</span>`;
+    card.appendChild(head);
+
+    set.parts.forEach((part, pi) => {
+      const subq = document.createElement('div');
+      subq.className = 'subq';
+
+      const subhead = document.createElement('div');
+      subhead.className = 'subqhead';
+      subhead.innerHTML = `<span class="subqlabel">${part.label}</span><span class="subqmarks">${part.marks}</span>`;
+      subq.appendChild(subhead);
+
+      const subtext = document.createElement('div');
+      subtext.className = 'subqtext';
+      subtext.textContent = part.q;
+      subq.appendChild(subtext);
+
+      const ta = document.createElement('textarea');
+      ta.placeholder = 'Taip jawapan anda di sini...';
+      const taId = `ta_${si}_${pi}`;
+      ta.id = taId;
+      subq.appendChild(ta);
+
+      const cc = document.createElement('div');
+      cc.className = 'charcount';
+      cc.id = `cc_${si}_${pi}`;
+      cc.textContent = `0 / ${part.min} aksara`;
+      subq.appendChild(cc);
+
+      const btn = document.createElement('button');
+      btn.className = 'suggestbtn';
+      btn.textContent = 'Papar Cadangan Jawapan & Markah';
+      btn.disabled = true;
+      subq.appendChild(btn);
+
+      const mb = document.createElement('div');
+      mb.className = 'modelbox';
+      mb.innerHTML = `<div class="modelboxhead"><span>CADANGAN JAWAPAN & PEMARKAHAN</span></div><div class="modelboxbody">${part.model.replace(/</g,'&lt;')}</div>`;
+      subq.appendChild(mb);
+
+      ta.addEventListener('input', () => {
+        const len = ta.value.trim().length;
+        cc.textContent = `${len} / ${part.min} aksara`;
+        if(len >= part.min){
+          cc.classList.add('ready');
+          btn.disabled = false;
+        } else {
+          cc.classList.remove('ready');
+          btn.disabled = true;
+          mb.classList.remove('show');
+        }
+      });
+
+      btn.addEventListener('click', () => {
+        mb.classList.toggle('show');
+      });
+
+      card.appendChild(subq);
+    });
+
+    essayContainer.appendChild(card);
+  });
+}
+
+/* =========================================================
+   TAB SWITCHING
+   ========================================================= */
+document.querySelectorAll('.tabbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tabbtn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tabpanel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+/* =========================================================
+   INIT
+   ========================================================= */
+renderMcq();
+updateScoreStrip();
+renderEssay();
+</script>
+</body>
+</html>
